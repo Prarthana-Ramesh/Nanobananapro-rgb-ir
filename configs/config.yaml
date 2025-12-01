@@ -1,0 +1,30 @@
+# Training config for RGB->IR fine-tuning
+model:
+  pretrained_pipeline: "banodoco/nanobanana-pro"  # change if you have another
+  controlnet_base: null  # if you have a controlnet base checkpoint, put the repo id or path
+
+training:
+  output_dir: "outputs/rgb2ir"
+  resolution: 512
+  train_batch_size: 4
+  gradient_accumulation_steps: 1
+  learning_rate_unet: 1e-5
+  learning_rate_controlnet: 5e-5
+  max_train_steps: 100000
+  save_steps: 2000
+  mixed_precision: "fp16"  # fp16 or bf16 or no
+  num_train_epochs: 100
+  num_inference_steps: 30
+  guidance_scale: 4.5
+
+data:
+  rgb_dir: "data/rgb"
+  ir_dir: "data/ir"
+
+optim:
+  weight_decay: 0.0
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+
+log:
+  logging_dir: "runs"
